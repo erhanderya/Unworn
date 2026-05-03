@@ -1,4 +1,4 @@
-export type Scene = 'altar' | 'purgatory' | 'absolution';
+export type Scene = 'intro' | 'altar' | 'purgatory' | 'absolution';
 
 export type ConfessionInput = {
   text: string;

@@ -2,7 +2,7 @@
 
 :root {
   color: #2a2a2a;
-  background: #0b0907;
+  background: #080706;
   font-family: 'Courier Prime', 'Special Elite', monospace;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -22,7 +22,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100svh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 button,
@@ -34,12 +35,27 @@ textarea {
   position: relative;
   display: grid;
   min-height: 100svh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
   place-items: center;
+  padding: clamp(18px, 3vw, 44px);
   background:
-    radial-gradient(circle at 50% 42%, rgba(234, 221, 203, 0.94), rgba(215, 204, 192, 0.83) 36%, rgba(45, 34, 24, 0.82) 100%),
+    radial-gradient(circle at 48% 38%, rgba(234, 221, 203, 0.9), rgba(173, 151, 122, 0.78) 34%, rgba(39, 28, 19, 0.9) 69%, rgba(7, 6, 5, 0.98) 100%),
     linear-gradient(135deg, var(--paper), var(--paper-deep));
   isolation: isolate;
+}
+
+.scene-intro {
+  padding: 0;
+  overflow: hidden;
+  background: #050504;
+}
+
+.scene-altar {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(212, 187, 136, 0.26), transparent 24%),
+    radial-gradient(circle at 50% 58%, rgba(12, 10, 8, 0.34), rgba(4, 4, 3, 0.96) 72%),
+    linear-gradient(180deg, #15110d, #050504);
 }
 
 .lamp-light,
@@ -51,14 +67,14 @@ textarea {
 }
 
 .lamp-light {
-  background: radial-gradient(circle at 50% 37%, rgba(200, 159, 89, 0.42), transparent 42%);
-  mix-blend-mode: multiply;
   z-index: -3;
+  background: radial-gradient(circle at 47% 31%, rgba(200, 159, 89, 0.38), transparent 39%);
+  mix-blend-mode: multiply;
 }
 
 .grain {
-  opacity: 0.21;
   z-index: -2;
+  opacity: 0.28;
   background-image:
     repeating-radial-gradient(circle at 17% 23%, rgba(42, 42, 42, 0.12) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(67deg, rgba(91, 95, 77, 0.08) 0 1px, transparent 1px 4px);
@@ -67,22 +83,414 @@ textarea {
 
 .vignette {
   z-index: -1;
-  background: radial-gradient(circle at 50% 42%, transparent 0 43%, rgba(11, 9, 7, 0.46) 76%, rgba(0, 0, 0, 0.84) 100%);
+  background: radial-gradient(circle at 50% 40%, transparent 0 34%, rgba(11, 9, 7, 0.58) 68%, rgba(0, 0, 0, 0.94) 100%);
+}
+
+.full-stage {
+  position: relative;
+  width: min(1240px, 100%);
+  min-height: calc(100svh - clamp(36px, 6vw, 88px));
+}
+
+.scene-intro .full-stage {
+  width: 100%;
+  min-height: 100svh;
+}
+
+.intro,
+.purgatory,
+.absolution {
+  color: #eadfce;
+}
+
+.intro {
+  overflow: hidden;
+}
+
+.river-scene,
+.river-pan {
+  position: absolute;
+  inset: 0;
+}
+
+.river-scene {
+  overflow: hidden;
+  background: #070706;
+}
+
+.river-scene::before,
+.river-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.river-scene::before {
+  background:
+    radial-gradient(circle at 50% 41%, rgba(236, 222, 177, 0.36), transparent 18%),
+    radial-gradient(circle at 50% 50%, transparent 0 35%, rgba(4, 4, 4, 0.76) 76%, rgba(0, 0, 0, 0.96) 100%);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+
+.river-scene::after {
+  background:
+    repeating-radial-gradient(circle at 20% 28%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(96deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 5px);
+  filter: contrast(1.8);
+  opacity: 0.34;
+}
+
+.river-pan {
+  transform-origin: 50% 52%;
+  filter: sepia(0.34) saturate(0.72) contrast(1.1) brightness(0.78);
+}
+
+.river-photo {
+  background-position: 58% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.river-sky {
+  position: absolute;
+  inset: 0 0 34%;
+  background:
+    radial-gradient(circle at 51% 40%, rgba(231, 218, 173, 0.52), rgba(105, 101, 84, 0.18) 18%, transparent 32%),
+    linear-gradient(180deg, #151716 0%, #34322b 48%, #181713 100%);
+}
+
+.river-sky::after {
+  content: '';
+  position: absolute;
+  inset: 18% 0 10%;
+  background:
+    linear-gradient(176deg, transparent 0 18%, rgba(232, 221, 184, 0.14) 19% 21%, transparent 23%),
+    linear-gradient(184deg, transparent 0 34%, rgba(232, 221, 184, 0.12) 35% 37%, transparent 40%),
+    linear-gradient(178deg, transparent 0 52%, rgba(232, 221, 184, 0.09) 53% 55%, transparent 58%);
+  filter: blur(6px);
+  opacity: 0.75;
+}
+
+.canyon,
+.far-ridge {
+  position: absolute;
+  bottom: 28%;
+  background: #090908;
+  filter: blur(0.3px);
+}
+
+.canyon {
+  width: 38%;
+  height: 62%;
+  opacity: 0.96;
+}
+
+.canyon-left {
+  left: -5%;
+  clip-path: polygon(0 25%, 16% 31%, 24% 46%, 34% 43%, 44% 56%, 58% 54%, 65% 68%, 78% 66%, 100% 86%, 100% 100%, 0 100%);
+}
+
+.canyon-right {
+  right: -5%;
+  clip-path: polygon(0 86%, 20% 67%, 33% 67%, 42% 51%, 53% 49%, 61% 34%, 78% 30%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.far-ridge {
+  left: 26%;
+  width: 48%;
+  height: 28%;
+  opacity: 0.6;
+  clip-path: polygon(0 78%, 8% 62%, 15% 76%, 23% 57%, 29% 72%, 37% 45%, 43% 70%, 53% 42%, 59% 69%, 69% 58%, 76% 73%, 88% 61%, 100% 80%, 100% 100%, 0 100%);
+}
+
+.river-water {
+  position: absolute;
+  inset: 54% 0 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(228, 220, 184, 0.4), transparent 16%),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.78), rgba(68, 65, 54, 0.5) 48%, rgba(6, 6, 6, 0.82));
+}
+
+.river-water::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 31%, rgba(235, 224, 181, 0.28) 44%, rgba(235, 224, 181, 0.2) 54%, transparent 68%),
+    repeating-linear-gradient(176deg, rgba(235, 224, 181, 0.12) 0 2px, transparent 3px 13px);
+  animation: riverShimmer 7s ease-in-out infinite alternate;
+}
+
+.river-water span {
+  position: absolute;
+  left: 25%;
+  right: 18%;
+  height: 1px;
+  background: rgba(235, 224, 181, 0.25);
+  animation: waterLine 6s linear infinite;
+}
+
+.river-water span:nth-child(1) {
+  top: 22%;
+}
+
+.river-water span:nth-child(2) {
+  top: 43%;
+  animation-delay: -1.8s;
+}
+
+.river-water span:nth-child(3) {
+  top: 64%;
+  animation-delay: -3.2s;
+}
+
+.sheriff-silhouette {
+  position: absolute;
+  left: 38%;
+  bottom: 12%;
+  width: clamp(94px, 12vw, 170px);
+  height: clamp(210px, 27vw, 360px);
+  opacity: 0.94;
+}
+
+.sheriff-silhouette span {
+  position: absolute;
+  display: block;
+  background: #030303;
+}
+
+.sheriff-hat {
+  left: 12%;
+  top: 14%;
+  width: 76%;
+  height: 9%;
+  border-radius: 50%;
+}
+
+.sheriff-hat::after {
+  content: '';
+  position: absolute;
+  left: 25%;
+  bottom: 42%;
+  width: 42%;
+  height: 150%;
+  border-radius: 44% 44% 18% 18%;
+  background: #030303;
+}
+
+.sheriff-head {
+  left: 36%;
+  top: 22%;
+  width: 25%;
+  height: 13%;
+  border-radius: 45%;
+}
+
+.sheriff-body {
+  left: 24%;
+  top: 34%;
+  width: 40%;
+  height: 44%;
+  border-radius: 48% 38% 20% 18%;
+  transform: rotate(4deg);
+}
+
+.sheriff-leg {
+  left: 50%;
+  bottom: 0;
+  width: 16%;
+  height: 32%;
+  border-radius: 16px;
+  transform: rotate(-2deg);
+}
+
+.sheriff-arm {
+  left: 51%;
+  top: 47%;
+  width: 38%;
+  height: 9%;
+  border-radius: 999px;
+  transform: rotate(30deg);
+}
+
+.falling-badge {
+  position: absolute;
+  left: clamp(67%, 72vw, 76%);
+  bottom: 38%;
+  z-index: 4;
+  width: clamp(12px, 1.4vw, 20px);
+  aspect-ratio: 1;
+  background: #b8a15e;
+  box-shadow: 0 0 18px rgba(222, 192, 104, 0.46);
+  clip-path: polygon(50% 0, 61% 31%, 95% 23%, 73% 50%, 95% 77%, 61% 69%, 50% 100%, 39% 69%, 5% 77%, 27% 50%, 5% 23%, 39% 31%);
+}
+
+.river-ripple {
+  position: absolute;
+  left: 63%;
+  bottom: 34%;
+  z-index: 3;
+  width: 10px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(236, 222, 177, 0);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.river-ripple.is-active {
+  animation: riverRipple 3.8s ease-out 0.9s 2;
+}
+
+.intro-sound-haze {
+  position: absolute;
+  left: clamp(18px, 3vw, 46px);
+  bottom: clamp(18px, 3vw, 42px);
+  z-index: 9;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  opacity: 0.34;
+}
+
+.intro-sound-haze span {
+  width: 2px;
+  height: 18px;
+  background: rgba(235, 224, 181, 0.72);
+  transform-origin: bottom;
+  animation: soundBar 1.8s ease-in-out infinite;
+}
+
+.intro-sound-haze span:nth-child(2) {
+  height: 28px;
+  animation-delay: -0.55s;
+}
+
+.intro-sound-haze span:nth-child(3) {
+  height: 12px;
+  animation-delay: -1s;
+}
+
+.intro-sound-haze span:nth-child(4) {
+  height: 22px;
+  animation-delay: -1.45s;
+}
+
+.intro-caption-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vw, 72px);
+  pointer-events: none;
+}
+
+.intro-caption {
+  width: min(920px, 92vw);
+  text-align: center;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.9);
+}
+
+.intro-caption .kicker {
+  margin-bottom: 24px;
+  color: rgba(226, 213, 177, 0.66);
+}
+
+.intro-caption p:last-child {
+  margin: 0;
+  color: rgba(243, 236, 220, 0.92);
+  font-family: 'Special Elite', 'Courier Prime', monospace;
+  font-size: clamp(1.45rem, 3.8vw, 3.35rem);
+  line-height: 1.34;
+}
+
+.intro-caption-lyric p:last-child {
+  letter-spacing: 0.18em;
+}
+
+.intro-progress {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 4vw, 46px);
+  z-index: 13;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+.intro-progress span {
+  width: 34px;
+  height: 1px;
+  background: rgba(236, 222, 177, 0.32);
+}
+
+.intro-progress .is-active {
+  background: rgba(236, 222, 177, 0.9);
+}
+
+.intro-skip {
+  position: absolute;
+  right: clamp(18px, 3vw, 44px);
+  bottom: clamp(18px, 3vw, 38px);
+  z-index: 14;
+  min-height: 42px;
+  padding: 0 18px;
+  color: rgba(243, 236, 220, 0.9);
+  border: 1px solid rgba(236, 222, 177, 0.24);
+  background: rgba(4, 4, 4, 0.34);
+  cursor: pointer;
+  text-transform: none;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.intro-skip:hover {
+  border-color: rgba(236, 222, 177, 0.64);
+  background: rgba(4, 4, 4, 0.56);
+  transform: translateY(-1px);
+}
+
+.intro-copy,
+.intro-sequence,
+.purgatory-grid > div:first-child,
+.lyric-smoke,
+.absolution-copy,
+.lyrics-scroll {
+  position: relative;
+  border: 1px solid rgba(234, 221, 203, 0.1);
+  background:
+    linear-gradient(135deg, rgba(9, 8, 7, 0.7), rgba(31, 23, 16, 0.48)),
+    radial-gradient(circle at 18% 0%, rgba(200, 159, 89, 0.12), transparent 42%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.intro-copy,
+.purgatory-grid > div:first-child,
+.absolution-copy {
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.intro-sequence,
+.lyric-smoke,
+.lyrics-scroll {
+  padding: clamp(18px, 2.6vw, 28px);
 }
 
 .paper-plane {
-  width: min(760px, calc(100vw - 32px));
-  padding: clamp(28px, 6vw, 68px);
+  padding: clamp(28px, 5vw, 74px);
   background:
     linear-gradient(90deg, rgba(42, 42, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(var(--paper), #e3d3bd);
+    linear-gradient(105deg, rgba(234, 221, 203, 0.96), rgba(215, 204, 192, 0.88));
   background-size: 34px 34px, auto;
-  box-shadow: 0 34px 90px rgba(25, 18, 12, 0.5);
+  box-shadow: 0 34px 120px rgba(6, 5, 4, 0.64);
   transform: rotate(-0.35deg);
-}
-
-.altar {
-  position: relative;
 }
 
 .paper-burning {
@@ -91,19 +499,195 @@ textarea {
 
 .kicker {
   margin: 0 0 18px;
-  color: rgba(42, 42, 42, 0.62);
+  color: rgba(200, 159, 89, 0.9);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
-h1 {
-  max-width: 9ch;
+.altar .kicker {
+  color: rgba(212, 187, 136, 0.72);
+}
+
+.purgatory-grid,
+.playback-board,
+.player-and-lyrics {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(320px, 1.22fr);
+  gap: clamp(22px, 4vw, 54px);
+}
+
+.purgatory-grid {
+  align-items: center;
+  min-height: 100%;
+}
+
+.altar {
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 5vw, 74px);
+  color: #eadfce;
+}
+
+.altar-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(760px, 100%);
+  gap: clamp(24px, 4vw, 38px);
+  text-align: center;
+}
+
+.altar-ripple {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 0;
+  width: min(72vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 187, 136, 0.32);
+  border-radius: 50%;
+  box-shadow:
+    0 0 80px rgba(212, 187, 136, 0.18),
+    inset 0 0 90px rgba(212, 187, 136, 0.08);
+  transform: translate(-50%, -45%);
+  animation: altarRipple 5.6s ease-out infinite;
+}
+
+.altar-ripple::before,
+.altar-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(212, 187, 136, 0.2);
+  border-radius: 50%;
+}
+
+.altar-ripple::after {
+  inset: 25%;
+  border-color: rgba(212, 187, 136, 0.26);
+}
+
+.intro h1,
+.altar h1,
+.purgatory h1,
+.absolution h1 {
+  max-width: 11ch;
   margin: 0;
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(3.2rem, 10vw, 8rem);
-  line-height: 0.88;
+  font-size: clamp(3.2rem, 8vw, 7.8rem);
+  line-height: 0.9;
   letter-spacing: 0;
+}
+
+.intro-lede,
+.scene-note {
+  max-width: 620px;
+  margin: clamp(22px, 4vw, 34px) 0 0;
+  color: rgba(234, 221, 203, 0.78);
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  line-height: 1.65;
+}
+
+.altar .scene-note {
+  max-width: 540px;
+  margin-inline: auto;
+  color: rgba(234, 221, 203, 0.68);
+}
+
+.altar h1 {
+  max-width: none;
+  color: rgba(247, 239, 219, 0.94);
+  font-size: clamp(2.7rem, 8vw, 6.6rem);
+  text-shadow: 0 18px 70px rgba(0, 0, 0, 0.72);
+}
+
+.altar .typewriter-line {
+  min-height: 2.9rem;
+  margin-inline: auto;
+  color: rgba(235, 224, 181, 0.88);
+  text-shadow: 0 0 26px rgba(212, 187, 136, 0.24);
+}
+
+.altar .caret {
+  background: rgba(235, 224, 181, 0.72);
+}
+
+.altar .confession-form {
+  position: relative;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid rgba(212, 187, 136, 0.28);
+  background:
+    linear-gradient(180deg, rgba(16, 14, 12, 0.78), rgba(6, 6, 5, 0.62)),
+    radial-gradient(circle at 50% 0%, rgba(212, 187, 136, 0.14), transparent 56%);
+  box-shadow:
+    0 0 42px rgba(212, 187, 136, 0.18),
+    0 36px 100px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.altar .confession-form::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 187, 136, 0.2), transparent 68%);
+  opacity: 0.72;
+  animation: inputGlow 4.8s ease-in-out infinite;
+}
+
+.altar .confession-form textarea {
+  min-height: clamp(160px, 26vh, 300px);
+  color: rgba(247, 239, 219, 0.92);
+  border-bottom-color: rgba(212, 187, 136, 0.42);
+  text-align: center;
+}
+
+.altar .confession-form textarea::placeholder {
+  color: rgba(234, 221, 203, 0.44);
+}
+
+.altar .form-error {
+  color: rgba(234, 221, 203, 0.68);
+  text-align: left;
+}
+
+.intro-sequence {
+  display: grid;
+  align-self: center;
+  gap: 14px;
+}
+
+.intro-beat {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(234, 221, 203, 0.26);
+}
+
+.intro-beat span {
+  color: rgba(200, 159, 89, 0.92);
+  font-family: 'Special Elite', 'Courier Prime', monospace;
+}
+
+.intro-beat h2 {
+  margin: 0;
+  color: #f0e5d3;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  letter-spacing: 0;
+}
+
+.intro-beat p {
+  margin: 7px 0 0;
+  color: rgba(248, 236, 218, 0.82);
+  line-height: 1.55;
+}
+
+.intro-button {
+  width: fit-content;
+  align-self: start;
 }
 
 .typewriter-line {
@@ -126,23 +710,19 @@ h1 {
   animation: blink 0.88s steps(2, start) infinite;
 }
 
-.confession-form {
-  margin-top: clamp(28px, 5vw, 46px);
-}
-
 .confession-form label {
   display: block;
+  position: absolute;
+  width: 1px;
   height: 1px;
   overflow: hidden;
-  position: absolute;
   white-space: nowrap;
-  width: 1px;
 }
 
 .confession-form textarea {
   display: block;
   width: 100%;
-  min-height: 148px;
+  min-height: clamp(220px, 36vh, 420px);
   padding: 8px 0 14px;
   color: var(--ink);
   border: 0;
@@ -159,6 +739,36 @@ h1 {
   color: rgba(42, 42, 42, 0.38);
 }
 
+.suggestion-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.suggestion-button {
+  min-height: 58px;
+  padding: 10px 12px;
+  color: rgba(42, 42, 42, 0.78);
+  border: 1px solid rgba(42, 42, 42, 0.24);
+  background: rgba(234, 221, 203, 0.22);
+  cursor: pointer;
+  font-family: 'Special Elite', 'Courier Prime', monospace;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.suggestion-button:hover {
+  border-color: rgba(91, 95, 77, 0.5);
+  background: rgba(200, 159, 89, 0.18);
+  transform: translateY(-1px);
+}
+
 .form-line {
   display: flex;
   align-items: center;
@@ -170,8 +780,9 @@ h1 {
 
 .form-error {
   margin: 0;
-  color: #703b2e;
+  color: rgba(86, 45, 35, 0.9);
   font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 .badge-button,
@@ -189,7 +800,7 @@ h1 {
 .badge-button {
   min-height: 48px;
   padding: 0 22px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .badge-button[data-ready='false'] {
@@ -205,14 +816,13 @@ h1 {
 .purgatory,
 .absolution {
   display: grid;
-  width: min(980px, calc(100vw - 32px));
-  min-height: min(720px, calc(100svh - 48px));
-  place-items: center;
+  align-content: center;
 }
 
 .record-wrap {
   position: relative;
-  width: clamp(190px, 28vw, 310px);
+  justify-self: center;
+  width: clamp(190px, 28vw, 330px);
   aspect-ratio: 1;
 }
 
@@ -259,26 +869,35 @@ h1 {
 }
 
 .status-line {
-  margin: 32px 0 0;
-  color: rgba(42, 42, 42, 0.72);
+  max-width: 620px;
+  margin: 30px 0 0;
+  color: rgba(248, 236, 218, 0.9);
   font-family: 'Special Elite', 'Courier Prime', monospace;
   font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
 }
 
 .lyric-smoke {
   display: grid;
   align-content: end;
-  width: min(720px, 100%);
-  min-height: 230px;
-  margin-top: 22px;
-  text-align: center;
+  width: min(880px, 100%);
+  min-height: 260px;
+  margin-top: clamp(28px, 5vw, 54px);
+  text-align: left;
 }
 
 .lyric-smoke p {
   margin: 8px 0;
+  color: rgba(255, 244, 226, 0.96);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.3rem, 3vw, 2.25rem);
   line-height: 1.2;
+}
+
+.lyric-smoke .waiting-line {
+  color: rgba(248, 236, 218, 0.72);
+  font-family: 'Special Elite', 'Courier Prime', monospace;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
 
 .error-panel {
@@ -292,15 +911,70 @@ h1 {
 .task-note,
 .play-note {
   margin: 0;
-  color: rgba(42, 42, 42, 0.78);
 }
 
+.error-panel p,
+.play-note {
+  color: rgba(248, 236, 218, 0.86);
+}
+
+.absolution {
+  grid-template-rows: auto 1fr;
+  gap: clamp(18px, 3vw, 34px);
+}
+
+.absolution-copy {
+  justify-self: start;
+  width: min(820px, 100%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+}
+
+.absolution-copy h1 {
+  max-width: 13ch;
+  font-size: clamp(2.4rem, 5.5vw, 5.2rem);
+}
+
+.playback-board,
 .player-and-lyrics {
-  display: grid;
-  grid-template-columns: minmax(280px, 430px) minmax(260px, 1fr);
   align-items: center;
   width: 100%;
-  gap: clamp(28px, 7vw, 88px);
+}
+
+.song-panel {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  min-height: 320px;
+  padding: clamp(18px, 3vw, 28px);
+  border-left: 1px solid rgba(234, 221, 203, 0.2);
+}
+
+.song-panel-copy h2 {
+  margin: 0;
+  color: rgba(255, 244, 226, 0.95);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.song-panel-copy p:last-child {
+  max-width: 340px;
+  margin: 16px 0 0;
+  color: rgba(248, 236, 218, 0.72);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.song-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .cassette-stage {
@@ -316,7 +990,7 @@ h1 {
   background:
     linear-gradient(180deg, rgba(215, 204, 192, 0.96), rgba(181, 165, 143, 0.94)),
     repeating-linear-gradient(0deg, transparent 0 9px, rgba(42, 42, 42, 0.045) 10px);
-  box-shadow: 0 32px 80px rgba(25, 18, 12, 0.42);
+  box-shadow: 0 32px 80px rgba(3, 3, 3, 0.58);
 }
 
 .cassette-label {
@@ -326,7 +1000,7 @@ h1 {
   border: 1px solid rgba(42, 42, 42, 0.34);
   background: rgba(234, 221, 203, 0.74);
   font-family: 'Special Elite', 'Courier Prime', monospace;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .cassette-window {
@@ -369,6 +1043,12 @@ h1 {
   margin-top: 22px;
 }
 
+.task-note {
+  max-width: 260px;
+  color: rgba(42, 42, 42, 0.74);
+  text-align: center;
+}
+
 .icon-button {
   display: inline-grid;
   width: 44px;
@@ -385,27 +1065,116 @@ h1 {
 
 .lyrics-scroll {
   position: relative;
-  max-height: min(620px, calc(100svh - 96px));
-  overflow: hidden;
-  mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+  height: min(620px, calc(100svh - 170px));
+  min-height: 320px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+  outline: none;
+  scrollbar-color: rgba(210, 192, 142, 0.55) rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+}
+
+.lyrics-scroll:focus-visible {
+  box-shadow: 0 0 0 2px rgba(210, 192, 142, 0.34);
+}
+
+.lyrics-inner {
+  padding: clamp(18px, 3vw, 34px) 0;
 }
 
 .lyrics-scroll p {
   margin: 0 0 22px;
+  color: rgba(255, 244, 226, 0.94);
   font-family: 'Special Elite', 'Courier Prime', monospace;
   font-size: clamp(1.18rem, 2.3vw, 1.9rem);
   line-height: 1.45;
-  animation: lyricDrift 16s linear infinite;
+  animation: none;
 }
 
 .lyrics-scroll p[data-section='chorus'] {
-  color: #4f533f;
+  color: #d2c08e;
   font-family: 'Playfair Display', Georgia, serif;
 }
 
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes riverShimmer {
+  from {
+    opacity: 0.5;
+    transform: translateX(-1.5%);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateX(1.5%);
+  }
+}
+
+@keyframes waterLine {
+  0% {
+    opacity: 0;
+    transform: translateX(-18%) scaleX(0.42);
+  }
+  35% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(24%) scaleX(1);
+  }
+}
+
+@keyframes riverRipple {
+  0% {
+    width: 12px;
+    opacity: 0.72;
+    border-color: rgba(236, 222, 177, 0.72);
+  }
+  100% {
+    width: min(32vw, 360px);
+    opacity: 0;
+    border-color: rgba(236, 222, 177, 0);
+  }
+}
+
+@keyframes soundBar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  48% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes altarRipple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(0.82);
+  }
+  35% {
+    opacity: 0.76;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(1.08);
+  }
+}
+
+@keyframes inputGlow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.04);
   }
 }
 
@@ -458,9 +1227,43 @@ h1 {
     padding: 18px 0;
   }
 
-  .form-line,
+  .full-stage {
+    width: min(100% - 28px, 100%);
+    min-height: auto;
+  }
+
+  .scene-intro .full-stage {
+    width: 100%;
+    min-height: 100svh;
+  }
+
+  .intro,
+  .altar-grid,
+  .purgatory-grid,
+  .playback-board,
   .player-and-lyrics {
     grid-template-columns: 1fr;
+  }
+
+  .intro,
+  .purgatory,
+  .absolution {
+    padding: 28px 0;
+  }
+
+  .scene-intro .intro {
+    padding: 0;
+  }
+
+  .river-photo {
+    background-position: 63% 50%;
+  }
+
+  .intro h1,
+  .altar h1,
+  .purgatory h1,
+  .absolution-copy h1 {
+    font-size: clamp(2.6rem, 16vw, 4.6rem);
   }
 
   .form-line {
@@ -468,16 +1271,17 @@ h1 {
     flex-direction: column;
   }
 
+  .suggestion-strip {
+    grid-template-columns: 1fr;
+  }
+
   .badge-button {
     width: 100%;
   }
 
-  .player-and-lyrics {
-    display: grid;
-  }
-
   .lyrics-scroll {
-    max-height: 300px;
+    height: 360px;
+    min-height: 280px;
   }
 
   .cassette-window {
